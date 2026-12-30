@@ -9,16 +9,22 @@
   "theme_color": "#D9D2B6",
   "icons": [
     {
-      "src": "/icons/board-plan-192.png?v=2",
+      "src": "/icons/board-plan-192.png?v=3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/board-plan-512.png?v=2",
+      "src": "/icons/board-plan-512.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/board-plan-maskable-512.png?v=3",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

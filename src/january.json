@@ -1,0 +1,1247 @@
+{
+  "sections": [
+    "Pediatrics",
+    "OB-GYN",
+    "Surgery & anesthesia",
+    "Emergency medicine",
+    "Behavioral science",
+    "Epidemiology & statistics",
+    "OMM"
+  ],
+  "topics": {
+    "peds:pediatric-orthopedics": {
+      "title": "Pediatric Orthopedics",
+      "section": 0,
+      "method": "F",
+      "focus": "Compare hip problems by age. Include scoliosis, foot deformities and leg alignment."
+    },
+    "peds:child-abuse": {
+      "title": "Child Abuse",
+      "section": 0,
+      "method": "F",
+      "focus": "Link injury patterns to safety, evaluation and reporting. Practice the full sequence."
+    },
+    "peds:vaccination": {
+      "title": "Vaccination",
+      "section": 0,
+      "method": "A",
+      "focus": "Drill age milestones, true contraindications, mild illness and vaccine refusal. Use current cards."
+    },
+    "peds:congenital-gastroenterology-i": {
+      "title": "Congenital GI I",
+      "section": 0,
+      "method": "C",
+      "focus": "Watch newborn obstruction, malrotation and Hirschsprung disease. Compare when symptoms start."
+    },
+    "peds:congenital-gastroenterology-ii": {
+      "title": "Congenital GI II",
+      "section": 0,
+      "method": "C",
+      "focus": "Watch pyloric stenosis, intussusception, Meckel diverticulum and biliary atresia. Drill their key differences."
+    },
+    "peds:child-psychiatry": {
+      "title": "Child Psychiatry",
+      "section": 0,
+      "method": "C",
+      "focus": "Watch ADHD and autism. Review separation anxiety and tics with cards."
+    },
+    "obgyn:ectopic-pregnancy": {
+      "title": "Ectopic Pregnancy",
+      "section": 1,
+      "method": "F",
+      "focus": "Practice the workup for a stable patient and how the plan changes with suspected rupture."
+    },
+    "obgyn:placental-pathology": {
+      "title": "Placental Pathology",
+      "section": 1,
+      "method": "F",
+      "focus": "Compare abruption, previa, vasa previa and accreta. Each calls for a different response."
+    },
+    "obgyn:hypertension-in-pregnancy": {
+      "title": "Hypertension in Pregnancy",
+      "section": 1,
+      "method": "F",
+      "focus": "Connect blood pressure, severe features, seizure prevention and delivery timing."
+    },
+    "obgyn:abnormal-uterine-bleeding": {
+      "title": "Abnormal Uterine Bleeding",
+      "section": 1,
+      "method": "C",
+      "focus": "Watch the bleeding workup and treatment sections. Focus on when to sample the uterine lining."
+    },
+    "obgyn:pelvic-inflammatory-disease": {
+      "title": "Pelvic Inflammatory Disease",
+      "section": 1,
+      "method": "C",
+      "focus": "Focus on diagnosis, hospital admission and abscess management. Use cards for complications."
+    },
+    "obgyn:cervical-cancer": {
+      "title": "Cervical Cancer",
+      "section": 1,
+      "method": "C",
+      "focus": "Watch screening, abnormal results and colposcopy. Drill which follow-up fits each result."
+    },
+    "obgyn:abortion": {
+      "title": "Abortion",
+      "section": 1,
+      "method": "C",
+      "focus": "Compare types of pregnancy loss and the evaluation of fetal death."
+    },
+    "obgyn:vaginitis": {
+      "title": "Vaginitis",
+      "section": 1,
+      "method": "A",
+      "focus": "Match discharge, pH and microscopy to each cause and treatment."
+    },
+    "obgyn:uterine-cancer": {
+      "title": "Uterine Cancer",
+      "section": 1,
+      "method": "C",
+      "focus": "Focus on endometrial hyperplasia, cancer and the workup for bleeding."
+    },
+    "obgyn:breast-cancer": {
+      "title": "Breast Cancer",
+      "section": 1,
+      "method": "C",
+      "focus": "Watch screening and treatment by receptor status. Cover initial imaging in Breast Masses."
+    },
+    "obgyn:antepartum-fetal-surveillance": {
+      "title": "Antepartum Fetal Surveillance",
+      "section": 1,
+      "method": "P",
+      "focus": "Recognize the names and purpose of fetal tests. Most tracing decisions are covered in Fetal Monitoring."
+    },
+    "obgyn:torch-infections": {
+      "title": "TORCH Infections",
+      "section": 1,
+      "method": "A",
+      "focus": "Match each infection to its newborn findings. Drill the pairs that look alike."
+    },
+    "obgyn:labor-and-delivery-ii": {
+      "title": "Labor and Delivery II",
+      "section": 1,
+      "method": "F",
+      "focus": "Practice induction, stalled labor, ruptured membranes and delivery decisions together."
+    },
+    "obgyn:postpartum": {
+      "title": "Postpartum",
+      "section": 1,
+      "method": "F",
+      "focus": "Compare causes of bleeding, fever and mood changes after delivery."
+    },
+    "obgyn:preterm-labor": {
+      "title": "Preterm Labor",
+      "section": 1,
+      "method": "F",
+      "focus": "Work through gestational age, membrane rupture and infection. Each changes the plan."
+    },
+    "obgyn:contraception": {
+      "title": "Contraception",
+      "section": 1,
+      "method": "F",
+      "focus": "Choose methods for different risks. Include estrogen restrictions, IUDs and emergency options."
+    },
+    "obgyn:prenatal-care": {
+      "title": "Prenatal Care",
+      "section": 1,
+      "method": "F",
+      "focus": "Follow the screening timeline, including Rh status, urine tests, glucose and vaccines."
+    },
+    "obgyn:maternal-pregnancy-complications": {
+      "title": "Maternal Pregnancy Complications",
+      "section": 1,
+      "method": "C",
+      "focus": "Watch diabetes, liver disease and thyroid problems. Leave routine screening to Prenatal Care."
+    },
+    "obgyn:breast-masses": {
+      "title": "Breast Masses",
+      "section": 1,
+      "method": "F",
+      "focus": "Practice imaging by age, interpreting results and choosing when to biopsy."
+    },
+    "obgyn:secondary-amenorrhea": {
+      "title": "Secondary Amenorrhea",
+      "section": 1,
+      "method": "F",
+      "focus": "Follow the workup from pregnancy testing to hormone results and polycystic ovary syndrome."
+    },
+    "obgyn:aneuploidy-screening": {
+      "title": "Aneuploidy Screening",
+      "section": 1,
+      "method": "C",
+      "focus": "Compare screening with diagnostic tests and when each is offered."
+    },
+    "obgyn:labor-and-delivery-i": {
+      "title": "Labor and Delivery I",
+      "section": 1,
+      "method": "C",
+      "focus": "Watch stages, cervical exams and fetal presentation. Use Labor II for stalled labor."
+    },
+    "obgyn:intrapartum-fetal-monitoring": {
+      "title": "Intrapartum Fetal Monitoring",
+      "section": 1,
+      "method": "C",
+      "focus": "Watch tracing patterns, decelerations and the immediate response. Practice with examples."
+    },
+    "obgyn:labor-and-delivery-complications": {
+      "title": "Labor and Delivery Complications",
+      "section": 1,
+      "method": "C",
+      "focus": "Focus on shoulder dystocia, breech and fluid disorders. Check cord emergencies separately."
+    },
+    "obgyn:adnexal-masses": {
+      "title": "Adnexal Masses",
+      "section": 1,
+      "method": "C",
+      "focus": "Compare torsion with uncomplicated cysts. Practice deciding when observation fits."
+    },
+    "obgyn:teratogens": {
+      "title": "Teratogens",
+      "section": 1,
+      "method": "A",
+      "focus": "Match exposures to fetal effects, timing and alternatives."
+    },
+    "obgyn:perinatal-infections": {
+      "title": "Perinatal Infections",
+      "section": 1,
+      "method": "A",
+      "focus": "Drill the infection, delivery and newborn prevention pairs. Include herpes and gonorrhea."
+    },
+    "obgyn:gestational-trophoblastic-disease": {
+      "title": "Gestational Trophoblastic Disease",
+      "section": 1,
+      "method": "A",
+      "focus": "Compare complete and partial moles, initial tests and follow-up."
+    },
+    "obgyn:multiple-gestation": {
+      "title": "Multiple Gestation",
+      "section": 1,
+      "method": "C",
+      "focus": "Watch shared placentas and twin-to-twin transfusion. Use diagrams to compare the risks."
+    },
+    "obgyn:menstrual-cycle": {
+      "title": "Menstrual Cycle",
+      "section": 1,
+      "method": "C",
+      "focus": "Focus on premenstrual symptoms and menopause treatment. Skip repeated cycle physiology."
+    },
+    "obgyn:primary-amenorrhea": {
+      "title": "Primary Amenorrhea",
+      "section": 1,
+      "method": "C",
+      "focus": "Use the workup diagram to separate anatomic causes from hormone problems."
+    },
+    "obgyn:dysmenorrhea": {
+      "title": "Dysmenorrhea",
+      "section": 1,
+      "method": "P",
+      "focus": "Recognize the main pain patterns and how endometriosis differs from adenomyosis."
+    },
+    "obgyn:ovarian-neoplasia": {
+      "title": "Ovarian Neoplasia",
+      "section": 1,
+      "method": "P",
+      "focus": "Recognize common tumor names and markers. Study the initial evaluation in Adnexal Masses."
+    },
+    "obgyn:normal-pregnancy": {
+      "title": "Normal Pregnancy",
+      "section": 1,
+      "method": "P",
+      "focus": "Review dating and expected physical changes once. Prenatal Care covers the screening decisions."
+    },
+    "surg:post-operative-complications": {
+      "title": "Post-operative Complications",
+      "section": 2,
+      "method": "F",
+      "focus": "Use timing and symptoms to sort fever, wound problems, clots, bowel issues and delirium."
+    },
+    "surg:pre-operative-evaluation": {
+      "title": "Pre-operative Evaluation",
+      "section": 2,
+      "method": "C",
+      "focus": "Watch surgical urgency, cardiac risk, testing and medication changes. Review antibiotic prevention."
+    },
+    "surg:neuromuscular-blockers": {
+      "title": "Neuromuscular Blockers",
+      "section": 2,
+      "method": "P",
+      "focus": "Recognize the main drug classes, reversal and risks of succinylcholine. Direct matches were sparse."
+    },
+    "surg:regional-and-local-anesthesia": {
+      "title": "Regional and Local Anesthesia",
+      "section": 2,
+      "method": "C",
+      "focus": "Watch local anesthetic toxicity and spinal complications. Skip the equipment details."
+    },
+    "surg:general-anesthesia": {
+      "title": "General Anesthesia",
+      "section": 2,
+      "method": "S",
+      "focus": "Post-operative Complications covers malignant hyperthermia. No separate video or cards for gas properties."
+    },
+    "surg:intravenous-anesthetics": {
+      "title": "Intravenous Anesthetics",
+      "section": 2,
+      "method": "P",
+      "focus": "Recognize the main induction drugs and their effects on blood pressure."
+    },
+    "em:common-emergencies": {
+      "title": "Common Emergencies",
+      "section": 3,
+      "method": "C",
+      "focus": "Watch heat and cold injury, bites and rabies. Drill tetanus decisions with cards."
+    },
+    "em:chest-trauma": {
+      "title": "Chest Trauma",
+      "section": 3,
+      "method": "F",
+      "focus": "Compare bleeding, trapped air and tamponade. Practice choosing the first step for each."
+    },
+    "em:neck-and-spinal-trauma": {
+      "title": "Neck and Spinal Trauma",
+      "section": 3,
+      "method": "C",
+      "focus": "Watch cord injury patterns, shock and imaging. Focus on the differences between cord syndromes."
+    },
+    "em:fractures": {
+      "title": "Fractures",
+      "section": 3,
+      "method": "C",
+      "focus": "Watch scaphoid and hip fractures and compartment syndrome. Drill the clues and next test."
+    },
+    "em:trauma-basics": {
+      "title": "Trauma Basics",
+      "section": 3,
+      "method": "F",
+      "focus": "Practice the first trauma survey, airway, shock and bleeding. Reuse the sequence across injuries."
+    },
+    "em:toxicology": {
+      "title": "Toxicology",
+      "section": 3,
+      "method": "C",
+      "focus": "Watch carbon monoxide, organophosphates and acetaminophen. Drill drug overdoses, toxic alcohols and antidotes."
+    },
+    "em:burns": {
+      "title": "Burns",
+      "section": 3,
+      "method": "F",
+      "focus": "Connect burn size and depth to airway risk, fluids, monitoring and referral."
+    },
+    "em:abdominal-trauma": {
+      "title": "Abdominal Trauma",
+      "section": 3,
+      "method": "F",
+      "focus": "Compare blunt and penetrating injuries. Practice choosing bedside imaging, CT or surgery."
+    },
+    "em:pelvic-trauma": {
+      "title": "Pelvic Trauma",
+      "section": 3,
+      "method": "C",
+      "focus": "Focus on pelvic bleeding, urethral injury and bladder injury. Compare which test comes first."
+    },
+    "em:chest-pain-and-dyspnea": {
+      "title": "Chest Pain and Dyspnea",
+      "section": 3,
+      "method": "C",
+      "focus": "Watch the test sequence for acute chest pain and suspected lung clots. Avoid repeating Chest Trauma."
+    },
+    "behav:public-health": {
+      "title": "Public Health",
+      "section": 4,
+      "method": "C",
+      "focus": "Watch payment models, insurance and hospice versus palliative care. Use short cases."
+    },
+    "behav:quality": {
+      "title": "Quality",
+      "section": 4,
+      "method": "C",
+      "focus": "Compare process and outcome measures. Use Safety for improvement methods."
+    },
+    "behav:confidentiality": {
+      "title": "Confidentiality",
+      "section": 4,
+      "method": "F",
+      "focus": "Work through privacy decisions involving family, minors, reporting and risk of harm."
+    },
+    "behav:informed-consent": {
+      "title": "Informed Consent",
+      "section": 4,
+      "method": "F",
+      "focus": "Compare routine procedures, emergencies, minors and refusal. Practice identifying who can consent."
+    },
+    "behav:decision-making-capacity": {
+      "title": "Decision-Making Capacity",
+      "section": 4,
+      "method": "F",
+      "focus": "Assess capacity, refusal and who decides next. Include patients who want to leave."
+    },
+    "behav:ethics-principles": {
+      "title": "Ethics Principles",
+      "section": 4,
+      "method": "F",
+      "focus": "Practice refusal, boundaries, family requests and difficult conversations across specialties."
+    },
+    "behav:safety": {
+      "title": "Safety",
+      "section": 4,
+      "method": "F",
+      "focus": "Distinguish error types, reporting and prevention. Choose a safety tool for each case."
+    },
+    "behav:delivering-bad-news": {
+      "title": "Delivering Bad News",
+      "section": 4,
+      "method": "C",
+      "focus": "Watch how to open the conversation and discuss uncertainty. Practice the first response aloud."
+    },
+    "epi:hypothesis-testing": {
+      "title": "Hypothesis Testing",
+      "section": 5,
+      "method": "F",
+      "focus": "Connect false positives, false negatives, study power and p-values through examples."
+    },
+    "epi:risk-quantification": {
+      "title": "Risk Quantification",
+      "section": 5,
+      "method": "F",
+      "focus": "Calculate relative risk, odds and absolute risk from the same data. Include number needed to treat."
+    },
+    "epi:predictive-values": {
+      "title": "Predictive Values",
+      "section": 5,
+      "method": "F",
+      "focus": "Work through a table and change prevalence. Explain why the answer changes."
+    },
+    "epi:tests-of-significance": {
+      "title": "Tests of Significance",
+      "section": 5,
+      "method": "C",
+      "focus": "Watch test selection and confidence intervals. Match the test to the type of data."
+    },
+    "epi:evidence-based-medicine": {
+      "title": "Evidence Based Medicine",
+      "section": 5,
+      "method": "C",
+      "focus": "Focus on study validity and applying results to a patient. Leave design labels to Study Designs."
+    },
+    "epi:study-designs": {
+      "title": "Study Designs",
+      "section": 5,
+      "method": "F",
+      "focus": "Compare case-control, cohort and randomized studies by how people were selected and followed."
+    },
+    "epi:clinical-trials": {
+      "title": "Clinical Trials",
+      "section": 5,
+      "method": "F",
+      "focus": "Review randomization, outcomes and analysis by original group. Interpret trial results."
+    },
+    "epi:bias": {
+      "title": "Bias",
+      "section": 5,
+      "method": "F",
+      "focus": "Separate selection and measurement bias from confounding. Practice choosing the best correction."
+    },
+    "epi:sensitivity-and-specificity": {
+      "title": "Sensitivity and Specificity",
+      "section": 5,
+      "method": "F",
+      "focus": "Build a two-by-two table. Change the cutoff and explain what happens to screening results."
+    },
+    "epi:diagnostic-tests": {
+      "title": "Diagnostic Tests",
+      "section": 5,
+      "method": "C",
+      "focus": "Watch likelihood ratios and ROC curves. Skip the basic table covered in the other lessons."
+    },
+    "epi:statistics": {
+      "title": "Statistics",
+      "section": 5,
+      "method": "C",
+      "focus": "Focus on skew, spread, standard error and confidence intervals. Practice reading graphs."
+    },
+    "epi:correlations": {
+      "title": "Correlations",
+      "section": 5,
+      "method": "P",
+      "focus": "Recognize the difference between a correlation and the fraction of variation explained."
+    },
+    "omm:fryette-principles-and-thoracic-diagnosis": {
+      "title": "Fryette principles and thoracic diagnosis",
+      "section": 6,
+      "method": "F",
+      "focus": "Compare single segments with groups. Use rotation and sidebending to name the problem."
+    },
+    "omm:muscle-energy-and-facilitated-positional-release": {
+      "title": "Muscle energy and facilitated positional release",
+      "section": 6,
+      "method": "F",
+      "focus": "Compare starting position, patient effort and direction. Rehearse each technique in order."
+    },
+    "omm:cervical-spine-and-oa-aa": {
+      "title": "Cervical spine and OA/AA",
+      "section": 6,
+      "method": "C",
+      "focus": "Watch upper versus lower neck mechanics. Verify positions before committing them to memory."
+    },
+    "omm:viscerosomatics-and-autonomics": {
+      "title": "Viscerosomatics and autonomics",
+      "section": 6,
+      "method": "A",
+      "focus": "Recall organ levels and nerve pathways in both directions. Practice going from a spinal finding to an organ."
+    },
+    "omm:lymphatic-techniques-and-omt-safety": {
+      "title": "Lymphatic techniques and OMT safety",
+      "section": 6,
+      "method": "C",
+      "focus": "Focus on when to avoid treatment and the sequence of lymphatic techniques."
+    },
+    "omm:extended-technique-demonstrations": {
+      "title": "Extended technique demonstrations",
+      "section": 6,
+      "method": "C",
+      "focus": "Select psoas, fibular head and radial head examples. Skip unrelated demonstrations."
+    },
+    "omm:sacral-torsions": {
+      "title": "Sacral torsions",
+      "section": 6,
+      "method": "F",
+      "focus": "Combine landmarks and motion tests. Compare the diagnosis, axis and treatment setup."
+    },
+    "omm:counterstrain": {
+      "title": "Counterstrain",
+      "section": 6,
+      "method": "C",
+      "focus": "Watch how to find and position a tender point. Drill the common point and position pairs."
+    },
+    "omm:cranial-motion": {
+      "title": "Cranial motion",
+      "section": 6,
+      "method": "C",
+      "focus": "Use diagrams to compare motion patterns. Check the axis and direction in each example."
+    },
+    "omm:innominate-rotations": {
+      "title": "Innominate rotations",
+      "section": 6,
+      "method": "C",
+      "focus": "Compare anterior and posterior rotations using landmarks. Rehearse a setup for each."
+    },
+    "omm:rib-mechanics": {
+      "title": "Rib mechanics",
+      "section": 6,
+      "method": "F",
+      "focus": "Connect the key rib, motion restriction and muscle choice. Compare inhalation with exhalation."
+    },
+    "omm:chapman-points": {
+      "title": "Chapman points",
+      "section": 6,
+      "method": "A",
+      "focus": "Drill organ and point in both directions. Separate front and back locations."
+    }
+  },
+  "days": [
+    {
+      "key": "2026-12-29",
+      "vid": 18,
+      "first": 6,
+      "repeat": 0,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 15,
+      "total": 143,
+      "cdm": true,
+      "ids": [
+        "peds:pediatric-orthopedics",
+        "peds:vaccination"
+      ],
+      "from": []
+    },
+    {
+      "key": "2026-12-30",
+      "vid": 27,
+      "first": 6,
+      "repeat": 0,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 13,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "peds:child-abuse",
+        "peds:congenital-gastroenterology-ii"
+      ],
+      "from": []
+    },
+    {
+      "key": "2026-12-31",
+      "vid": 36,
+      "first": 6,
+      "repeat": 0,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 4,
+      "total": 150,
+      "cdm": true,
+      "ids": [
+        "obgyn:prenatal-care",
+        "obgyn:ectopic-pregnancy"
+      ],
+      "from": []
+    },
+    {
+      "key": "2027-01-01",
+      "vid": 36,
+      "first": 6,
+      "repeat": 0,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 4,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "obgyn:hypertension-in-pregnancy",
+        "obgyn:placental-pathology"
+      ],
+      "from": []
+    },
+    {
+      "key": "2027-01-02",
+      "vid": 27,
+      "first": 6,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 13,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "obgyn:preterm-labor",
+        "obgyn:intrapartum-fetal-monitoring"
+      ],
+      "from": [
+        "Developmental Milestones",
+        "Pediatric Screening"
+      ]
+    },
+    {
+      "key": "2027-01-03",
+      "vid": 0,
+      "first": 0,
+      "repeat": 8,
+      "q": 15,
+      "due": 40,
+      "cards": 0,
+      "practice": 70,
+      "review": 15,
+      "total": 125,
+      "cdm": true,
+      "ids": [],
+      "from": [
+        "General Pediatrics",
+        "Adolescent Medicine",
+        "Ear Infections and Fevers",
+        "Pediatric Rashes"
+      ]
+    },
+    {
+      "key": "2027-01-04",
+      "vid": 0,
+      "first": 0,
+      "repeat": 0,
+      "q": 0,
+      "due": 40,
+      "cards": 0,
+      "practice": 0,
+      "review": 20,
+      "total": 60,
+      "cdm": false,
+      "ids": [],
+      "from": []
+    },
+    {
+      "key": "2027-01-05",
+      "vid": 36,
+      "first": 6,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 4,
+      "total": 150,
+      "cdm": true,
+      "ids": [
+        "obgyn:labor-and-delivery-ii",
+        "obgyn:postpartum"
+      ],
+      "from": [
+        "Pediatric Orthopedics",
+        "Vaccination"
+      ]
+    },
+    {
+      "key": "2027-01-06",
+      "vid": 27,
+      "first": 6,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 13,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "obgyn:contraception",
+        "obgyn:cervical-cancer"
+      ],
+      "from": [
+        "Child Abuse",
+        "Congenital GI II"
+      ]
+    },
+    {
+      "key": "2027-01-07",
+      "vid": 18,
+      "first": 3,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 15,
+      "total": 143,
+      "cdm": true,
+      "ids": [
+        "obgyn:breast-masses"
+      ],
+      "from": [
+        "Prenatal Care",
+        "Ectopic Pregnancy"
+      ]
+    },
+    {
+      "key": "2027-01-08",
+      "vid": 27,
+      "first": 6,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 13,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "surg:pre-operative-evaluation",
+        "surg:post-operative-complications"
+      ],
+      "from": [
+        "Hypertension in Pregnancy",
+        "Placental Pathology"
+      ]
+    },
+    {
+      "key": "2027-01-09",
+      "vid": 36,
+      "first": 6,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 4,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "em:trauma-basics",
+        "em:chest-trauma"
+      ],
+      "from": [
+        "Preterm Labor",
+        "Intrapartum Fetal Monitoring"
+      ]
+    },
+    {
+      "key": "2027-01-10",
+      "vid": 0,
+      "first": 0,
+      "repeat": 0,
+      "q": 15,
+      "due": 40,
+      "cards": 0,
+      "practice": 70,
+      "review": 15,
+      "total": 125,
+      "cdm": true,
+      "ids": [],
+      "from": []
+    },
+    {
+      "key": "2027-01-11",
+      "vid": 0,
+      "first": 0,
+      "repeat": 0,
+      "q": 0,
+      "due": 40,
+      "cards": 0,
+      "practice": 0,
+      "review": 20,
+      "total": 60,
+      "cdm": false,
+      "ids": [],
+      "from": []
+    },
+    {
+      "key": "2027-01-12",
+      "vid": 27,
+      "first": 6,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 13,
+      "total": 150,
+      "cdm": true,
+      "ids": [
+        "em:abdominal-trauma",
+        "em:chest-pain-and-dyspnea"
+      ],
+      "from": [
+        "Labor and Delivery II",
+        "Postpartum"
+      ]
+    },
+    {
+      "key": "2027-01-13",
+      "vid": 9,
+      "first": 3,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 15,
+      "total": 134,
+      "cdm": false,
+      "ids": [
+        "em:toxicology"
+      ],
+      "from": [
+        "Contraception",
+        "Cervical Cancer"
+      ]
+    },
+    {
+      "key": "2027-01-14",
+      "vid": 36,
+      "first": 6,
+      "repeat": 2,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 4,
+      "total": 150,
+      "cdm": true,
+      "ids": [
+        "behav:confidentiality",
+        "behav:informed-consent"
+      ],
+      "from": [
+        "Breast Masses"
+      ]
+    },
+    {
+      "key": "2027-01-15",
+      "vid": 36,
+      "first": 6,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 4,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "behav:decision-making-capacity",
+        "behav:ethics-principles"
+      ],
+      "from": [
+        "Pre-operative Evaluation",
+        "Post-operative Complications"
+      ]
+    },
+    {
+      "key": "2027-01-16",
+      "vid": 18,
+      "first": 3,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 15,
+      "total": 143,
+      "cdm": false,
+      "ids": [
+        "behav:safety"
+      ],
+      "from": [
+        "Trauma Basics",
+        "Chest Trauma"
+      ]
+    },
+    {
+      "key": "2027-01-17",
+      "vid": 0,
+      "first": 0,
+      "repeat": 0,
+      "q": 15,
+      "due": 40,
+      "cards": 0,
+      "practice": 70,
+      "review": 15,
+      "total": 125,
+      "cdm": true,
+      "ids": [],
+      "from": []
+    },
+    {
+      "key": "2027-01-18",
+      "vid": 0,
+      "first": 0,
+      "repeat": 0,
+      "q": 0,
+      "due": 40,
+      "cards": 0,
+      "practice": 0,
+      "review": 20,
+      "total": 60,
+      "cdm": false,
+      "ids": [],
+      "from": []
+    },
+    {
+      "key": "2027-01-19",
+      "vid": 18,
+      "first": 3,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 15,
+      "total": 143,
+      "cdm": true,
+      "ids": [
+        "epi:risk-quantification"
+      ],
+      "from": [
+        "Abdominal Trauma",
+        "Chest Pain and Dyspnea"
+      ]
+    },
+    {
+      "key": "2027-01-20",
+      "vid": 36,
+      "first": 6,
+      "repeat": 2,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 4,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "epi:predictive-values",
+        "epi:sensitivity-and-specificity"
+      ],
+      "from": [
+        "Toxicology"
+      ]
+    },
+    {
+      "key": "2027-01-21",
+      "vid": 36,
+      "first": 6,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 4,
+      "total": 150,
+      "cdm": true,
+      "ids": [
+        "epi:study-designs",
+        "epi:bias"
+      ],
+      "from": [
+        "Confidentiality",
+        "Informed Consent"
+      ]
+    },
+    {
+      "key": "2027-01-22",
+      "vid": 36,
+      "first": 6,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 4,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "omm:fryette-principles-and-thoracic-diagnosis",
+        "omm:rib-mechanics"
+      ],
+      "from": [
+        "Decision-Making Capacity",
+        "Ethics Principles"
+      ]
+    },
+    {
+      "key": "2027-01-23",
+      "vid": 27,
+      "first": 9,
+      "repeat": 2,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 13,
+      "total": 150,
+      "cdm": false,
+      "ids": [
+        "omm:muscle-energy-and-facilitated-positional-release",
+        "omm:cervical-spine-and-oa-aa",
+        "omm:viscerosomatics-and-autonomics"
+      ],
+      "from": [
+        "Safety"
+      ]
+    },
+    {
+      "key": "2027-01-24",
+      "vid": 0,
+      "first": 0,
+      "repeat": 0,
+      "q": 15,
+      "due": 40,
+      "cards": 0,
+      "practice": 70,
+      "review": 15,
+      "total": 125,
+      "cdm": true,
+      "ids": [],
+      "from": []
+    },
+    {
+      "key": "2027-01-25",
+      "vid": 0,
+      "first": 0,
+      "repeat": 0,
+      "q": 0,
+      "due": 40,
+      "cards": 0,
+      "practice": 0,
+      "review": 20,
+      "total": 60,
+      "cdm": false,
+      "ids": [],
+      "from": []
+    },
+    {
+      "key": "2027-01-26",
+      "vid": 18,
+      "first": 6,
+      "repeat": 2,
+      "q": 12,
+      "due": 40,
+      "cards": 15,
+      "practice": 55,
+      "review": 15,
+      "total": 143,
+      "cdm": true,
+      "ids": [
+        "omm:sacral-torsions",
+        "omm:chapman-points"
+      ],
+      "from": [
+        "Risk Quantification"
+      ]
+    },
+    {
+      "key": "2027-01-27",
+      "vid": 0,
+      "first": 0,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 0,
+      "practice": 55,
+      "review": 15,
+      "total": 110,
+      "cdm": false,
+      "ids": [],
+      "from": [
+        "Predictive Values",
+        "Sensitivity and Specificity"
+      ]
+    },
+    {
+      "key": "2027-01-28",
+      "vid": 0,
+      "first": 0,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 0,
+      "practice": 55,
+      "review": 15,
+      "total": 110,
+      "cdm": true,
+      "ids": [],
+      "from": [
+        "Study Designs",
+        "Bias"
+      ]
+    },
+    {
+      "key": "2027-01-29",
+      "vid": 0,
+      "first": 0,
+      "repeat": 4,
+      "q": 12,
+      "due": 40,
+      "cards": 0,
+      "practice": 55,
+      "review": 15,
+      "total": 110,
+      "cdm": false,
+      "ids": [],
+      "from": [
+        "Fryette principles and thoracic diagnosis",
+        "Rib mechanics"
+      ]
+    },
+    {
+      "key": "2027-01-30",
+      "vid": 0,
+      "first": 0,
+      "repeat": 6,
+      "q": 12,
+      "due": 40,
+      "cards": 0,
+      "practice": 55,
+      "review": 15,
+      "total": 110,
+      "cdm": false,
+      "ids": [],
+      "from": [
+        "Muscle energy and facilitated positional release",
+        "Cervical spine and OA/AA",
+        "Viscerosomatics and autonomics"
+      ]
+    },
+    {
+      "key": "2027-01-31",
+      "vid": 0,
+      "first": 0,
+      "repeat": 4,
+      "q": 8,
+      "due": 40,
+      "cards": 0,
+      "practice": 40,
+      "review": 15,
+      "total": 95,
+      "cdm": true,
+      "ids": [],
+      "from": [
+        "Sacral torsions",
+        "Chapman points"
+      ]
+    },
+    {
+      "key": "2027-02-01",
+      "vid": 0,
+      "first": 0,
+      "repeat": 0,
+      "q": 0,
+      "due": 0,
+      "cards": 0,
+      "practice": 0,
+      "review": 0,
+      "total": 0,
+      "cdm": false,
+      "ids": [],
+      "from": []
+    }
+  ],
+  "optional": [
+    "epi:hypothesis-testing",
+    "epi:clinical-trials",
+    "obgyn:maternal-pregnancy-complications",
+    "em:burns",
+    "em:common-emergencies",
+    "behav:quality",
+    "epi:diagnostic-tests",
+    "behav:public-health",
+    "epi:tests-of-significance",
+    "omm:counterstrain",
+    "em:fractures",
+    "obgyn:pelvic-inflammatory-disease",
+    "epi:statistics",
+    "obgyn:abnormal-uterine-bleeding",
+    "obgyn:breast-cancer",
+    "obgyn:secondary-amenorrhea",
+    "em:neck-and-spinal-trauma",
+    "behav:delivering-bad-news",
+    "omm:lymphatic-techniques-and-omt-safety",
+    "epi:evidence-based-medicine",
+    "em:pelvic-trauma",
+    "omm:innominate-rotations",
+    "obgyn:labor-and-delivery-complications",
+    "obgyn:torch-infections",
+    "peds:child-psychiatry",
+    "omm:extended-technique-demonstrations",
+    "obgyn:uterine-cancer",
+    "omm:cranial-motion",
+    "obgyn:teratogens",
+    "peds:congenital-gastroenterology-i",
+    "obgyn:aneuploidy-screening",
+    "obgyn:labor-and-delivery-i",
+    "obgyn:adnexal-masses",
+    "obgyn:vaginitis",
+    "obgyn:abortion",
+    "obgyn:perinatal-infections",
+    "obgyn:gestational-trophoblastic-disease",
+    "obgyn:multiple-gestation",
+    "obgyn:menstrual-cycle",
+    "obgyn:primary-amenorrhea",
+    "surg:regional-and-local-anesthesia",
+    "obgyn:antepartum-fetal-surveillance",
+    "obgyn:dysmenorrhea",
+    "obgyn:normal-pregnancy",
+    "surg:neuromuscular-blockers",
+    "obgyn:ovarian-neoplasia",
+    "surg:intravenous-anesthetics",
+    "epi:correlations"
+  ],
+  "skip": "surg:general-anesthesia"
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.jess.boardplan.focus",
+  "appName": "Board Plan Focus",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#D9D2B6"
+  }
+}

@@ -1,0 +1,138 @@
+/* Stethos 0.2.6.3 uses local font stacks, including the device serif and sans fallbacks. */
+:root {
+  color-scheme: light;
+  --lavender: #71697A;
+  --peach: #E4BE9E;
+  --sand: #D9D2B6;
+  --sage: #D0E1D4;
+  --cream: #F2F6D0;
+  --ink: #38323e;
+  --muted: #595161;
+  --border: #bcb4a0;
+  --serif: 'Cormorant Garamond','Palatino Linotype','Book Antiqua',Georgia,serif;
+  --sans: 'Niramit','Segoe UI',Arial,sans-serif;
+}
+body { font: 15px/1.5 var(--sans); color: var(--ink); }
+:where(button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--lavender); outline-offset: 3px;
+}
+input, progress { accent-color: var(--lavender); }
+.jp { max-width: 840px; margin: auto; padding: 24px 16px 28px; overflow-wrap: anywhere; }
+.jp header, .jp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.jp header { align-items: flex-start; flex-wrap: nowrap; padding: 0 4px 20px; gap: 10px; }
+.jp p { margin: 6px 0 12px; color: var(--muted); }
+.jp small, .jp-version { color: var(--muted); font-size: 12px; }
+.jp-version { white-space: nowrap; padding-top: 3px; }
+.jp .jp-eyebrow { margin: 0 0 3px; font-size: 11px; letter-spacing: .28em; font-weight: 500; }
+.jp h1 { font: 500 clamp(50px,8vw,76px)/1.02 var(--serif); letter-spacing: -.045em; }
+.jp .jp-tagline { font: italic 500 23px/1.2 var(--serif); margin: 5px 0 0; }
+.jp h2 { font: 600 26px/1.15 var(--serif); letter-spacing: -.02em; margin: 21px 2px 14px; }
+.jp h3 { font: 600 22px/1.15 var(--serif); letter-spacing: -.015em; margin-top: 6px; }
+.jp-card, .jp-progress, .jp [role=alert] { border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 12px; }
+.jp-card { background: var(--cream); border-color: #c9cdaa; }
+.jp-progress, .jp-practice, .jp-complete { background: var(--sage); border-color: #adbeaf; }
+.jp-progress { padding: 12px 16px; }
+.jp-progress b, .jp-card b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.jp-progress .jp-row:last-child { font-size: 12px; color: var(--muted); }
+.jp progress { display: block; appearance: none; width: 100%; height: 6px; margin: 9px 0; background: #c5bfc0; border: 0; border-radius: 999px; }
+.jp progress::-webkit-progress-bar { background: #c5bfc0; border-radius: 999px; }
+.jp progress::-webkit-progress-value { background: var(--lavender); border-radius: 999px; }
+.jp progress::-moz-progress-bar { background: var(--lavender); border-radius: 999px; }
+.jp button, .jp input:not([type=checkbox]), .jp select, .jp summary {
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+  min-height: 42px; background: var(--cream); color: var(--ink); font: inherit;
+}
+.jp button, .jp summary { cursor: pointer; }
+.jp button { background: var(--lavender); border-color: transparent; color: white; }
+.jp button:disabled { opacity: .55; cursor: default; }
+.jp nav { display: grid; grid-template-columns: 1fr 1fr 1fr 1.3fr 1.05fr; gap: 5px; margin-bottom: 14px; }
+.jp nav button, .jp-card button:not(.jp-check), .jp > button {
+  background: var(--sage); color: var(--ink); border-color: #a7baad;
+}
+.jp nav button { padding: 8px 2px; font-size: 14px; border-color: transparent; }
+.jp nav button[aria-pressed=true] { background: var(--lavender); color: white; }
+.jp-card button:not(.jp-check)[aria-pressed=true], .jp [role=alert] { background: var(--peach); border-color: #be9676; }
+.jp .jp-check { flex: 1; min-height: 45px; }
+.jp .jp-check[aria-pressed=true] { background: var(--cream); border-color: #a7baad; color: var(--ink); opacity: 1; }
+.jp-star, .jp-rank { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+.jp-method { font-size: 12px; border-radius: 6px; padding: 3px 9px; background: var(--sage); }
+.jp-F { background: var(--peach); }
+.jp-A { color: white; background: var(--lavender); }
+.jp-P { background: var(--sand); }
+.jp-card > small { display: block; margin-top: 6px; }
+.jp label { font-size: 14px; display: block; margin: 8px 0; }
+.jp input[type=search], .jp select { width: 100%; margin-bottom: 8px; }
+.jp input[type=number] { width: 72px; }
+.jp details, .jp footer { margin: 16px 0; }
+.jp summary { margin-bottom: 10px; }
+.jp footer { padding-top: 13px; border-top: 1px solid var(--border); text-align: center; }
+.jp footer button { width: 100%; margin-top: 10px; }
+@media (max-width: 450px) {
+  .jp { padding: 18px 10px; }
+  .jp .jp-tagline { font-size: 21px; }
+  .jp h2 { font-size: 24px; }
+  .jp-card { padding: 13px; }
+  .jp-progress { padding: 10px 12px; }
+  .jp nav button { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .jp h1 { font-size: 41px; }
+  .jp nav { gap: 3px; }
+  .jp nav button { padding-inline: 1px; }
+}
+
+/* The existing review, backup and classic views use Tailwind utility classes. */
+#root .font-mono { font-family: var(--sans); }
+#root .bg-slate-950 { background: var(--sand); }
+#root .bg-slate-900 { background: var(--cream); }
+#root :is(.bg-slate-800,.bg-cyan-950,.bg-emerald-950) { background: var(--sage); }
+#root :is(.bg-amber-950,.bg-rose-950,.bg-amber-400) { background: var(--peach); }
+#root :is(.bg-cyan-400,.bg-emerald-500,.bg-emerald-700) { background: var(--lavender); }
+#root :is([class*="text-slate-"],[class*="text-cyan-"],[class*="text-teal-"],[class*="text-sky-"],[class*="text-violet-"]) { color: var(--ink); }
+#root :is(.text-slate-400,.text-slate-500,.text-slate-600,.text-slate-700) { color: var(--muted); }
+#root [class*="text-emerald-"] { color: #305343; }
+#root [class*="text-amber-"] { color: #674221; }
+#root [class*="text-rose-"] { color: #743933; }
+#root [class*="border-slate-"] { border-color: var(--border); }
+#root :is([class*="border-cyan-"],[class*="border-emerald-"],[class*="border-rose-"],[class*="border-amber-"]) { border-color: var(--lavender); }
+#root .bg-emerald-500.text-emerald-950 { color: white; }
+#root .text-transparent { color: transparent; }
+#root .rounded { border-radius: 8px; }
+#root svg polyline { stroke: var(--lavender); }
+#root svg line { stroke: var(--muted); }
+#root .jp textarea { background: var(--cream); color: var(--ink); border-color: var(--border); }
+#root ::placeholder { color: var(--muted); opacity: 1; }
+
+#root .jp button[class*="text-"]:not([class*="bg-"]) {
+  background: var(--sage);
+  border-color: #a7baad;
+  color: var(--ink);
+}
+#root .jp button[class*="text-rose-"] { background: var(--peach); border-color: var(--border); color: var(--ink); }
+#root :is(.bg-emerald-700, .bg-cyan-400, .bg-amber-400):not(.text-transparent) { color: white; }
+
+/* One tappable row per activity. A longer breakdown wraps below the title. */
+.jp .jp-practice {
+  border:1px solid #adbeaf; border-radius:14px; margin:0 0 12px;
+  padding:9px 13px 7px; font-size:14px; font-variant-numeric:tabular-nums;
+}
+.jp .jp-practice h3 { margin:0; font-size:20px; }
+.jp .jp-practice progress { height:4px; margin:7px 0 2px; }
+.jp .jp-practice progress::-webkit-progress-bar { background:#b4c4b9; }
+.jp .jp-activity {
+  display:grid; grid-template-columns:20px minmax(0,1fr) auto;
+  align-items:center; gap:9px; min-height:44px; padding:4px 0; margin:0;
+  border-bottom:1px solid #b9ccbe; line-height:1.25; cursor:pointer;
+}
+.jp-activity input { width:19px; height:19px; margin:0; }
+.jp-activity input:checked + span { color:var(--muted); text-decoration:line-through; }
+.jp-activity span:last-child { font-size:13px; white-space:nowrap; }
+.jp-activity small { display:block; line-height:1.22; margin-top:2px; }
+.jp .jp-summary { font-size:12px; padding:6px 0 1px; }
+.jp .jp-practice details { margin:0; }
+.jp .jp-practice summary { background:none; padding:7px 0; min-height:34px; font-size:13px; margin:0; border:none; }
+.jp .jp-finished { margin:8px 0; }
+.jp .jp-finished summary { background:var(--sage); margin:0; font-size:14px; }
+.jp-finished .jp-row { flex-wrap:nowrap; font-size:14px; padding:3px 0; }
+.jp .jp-finished button { font-size:13px; padding:6px 12px; }
+

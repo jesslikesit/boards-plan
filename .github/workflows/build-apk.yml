@@ -6,7 +6,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # The GitHub-hosted Ubuntu image includes the Android SDK.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -19,8 +20,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-
-      - uses: android-actions/setup-android@v3
 
       - name: Install dependencies
         run: npm ci

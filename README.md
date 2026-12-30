@@ -143,8 +143,8 @@ The Android APK can export its existing progress for import into the web app.
 ### One-time Cloudflare setup
 
 1. In the Cloudflare dashboard, open **Storage & databases → D1 SQL Database**.
-   Create a database called `boards-plan-progress`. Open the new database's
-   **Console**, paste the SQL from [sync-schema.sql](sync-schema.sql), and run it.
+   Create an empty database called `boards-plan-progress`. The first device to
+   connect creates the progress table automatically.
 2. Open **Workers & Pages → boards-plan → Settings → Bindings**. Add a **D1 database**
    binding for **Production**. Name the binding `PROGRESS_DB` and select
    `boards-plan-progress`.

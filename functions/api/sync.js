@@ -27,6 +27,23 @@ function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+async function readProgress(database) {
+  const query = database.prepare("SELECT revision, progress FROM board_progress WHERE id = 1");
+  try {
+    return await query.first();
+  } catch (error) {
+    if (!String(error).includes("no such table: board_progress")) throw error;
+    await database.prepare(`
+      CREATE TABLE IF NOT EXISTS board_progress (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        revision INTEGER NOT NULL,
+        progress TEXT NOT NULL
+      )
+    `).run();
+    return query.first();
+  }
+}
+
 export async function onRequest({ request, env }) {
   if (request.method !== "GET" && request.method !== "PUT") {
     return reply({ error: "Method not allowed." }, 405);
@@ -47,9 +64,7 @@ export async function onRequest({ request, env }) {
 
   try {
     if (request.method === "GET") {
-      const row = await env.PROGRESS_DB.prepare(
-        "SELECT revision, progress FROM board_progress WHERE id = 1",
-      ).first();
+      const row = await readProgress(env.PROGRESS_DB);
       return reply(row ? { revision: row.revision, progress: JSON.parse(row.progress) }
         : { revision: 0, progress: null });
     }

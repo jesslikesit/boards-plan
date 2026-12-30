@@ -134,3 +134,40 @@ npm i -D @capacitor/assets
 # put a 1024x1024 icon.png in resources/, then:
 npx capacitor-assets generate --android
 ```
+
+## Sync phone and desktop with Cloudflare Pages
+
+Sync is optional. Each browser still keeps a local copy, including when it is offline.
+The Android APK can export its existing progress for import into the web app.
+
+### One-time Cloudflare setup
+
+1. In the Cloudflare dashboard, open **Storage & databases → D1 SQL Database**.
+   Create a database called `boards-plan-progress`. Open the new database's
+   **Console**, paste the SQL from [sync-schema.sql](sync-schema.sql), and run it.
+2. Open **Workers & Pages → boards-plan → Settings → Bindings**. Add a **D1 database**
+   binding for **Production**. Name the binding `PROGRESS_DB` and select
+   `boards-plan-progress`.
+3. Under **Settings → Variables and Secrets**, add a **Production** secret named
+   `BOARDS_SYNC_CODE`. Use a password manager to generate a random code of
+   40 or more letters and numbers. Save the code somewhere private. Everyone
+   who has it can read and change the synced plan.
+4. Go to **Deployments** and retry the latest production deployment to apply the
+   new settings. Keep the build command `npm run build` and output directory `dist`.
+
+### Connect both devices
+
+1. Open the production site on the device that already has your progress.
+   If your progress is in the APK, export a backup there and restore it in the
+   web app first.
+2. Open **Sync progress**, enter the code, and tap **Connect**. Wait for **Synced**.
+3. Open the same site on your other device. Enter the same code in **Sync progress**.
+   Check off an item on one device and look for it on the other, or press **Sync now**.
+
+Connected browsers fetch updates when you open or return to the app and about
+every 20 seconds while it's visible. They retry unsent changes when back online.
+The first browser supplies the initial plan. Additional browsers merge in their
+existing progress while keeping the cloud plan's settings. Separate edits are
+combined. If two devices change the same value before syncing, the last
+successfully synced change to that value wins. Keep using **Backup** for copies
+outside this Cloudflare project. Disconnecting a browser keeps its local progress.

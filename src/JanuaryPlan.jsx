@@ -1,5 +1,6 @@
 import { agenda, setActivity } from "./practice.js";
 import { useState } from "react";
+import ProgressSync from "./ProgressSync.jsx";
 import schedule from "./january.json";
 import "./january.css";
 
@@ -9,7 +10,7 @@ const label = { F: "Full + Anki", C: "Clip + Anki", A: "Anki only", P: "One pass
 const date = key => new Date(key + "T12:00:00").toLocaleDateString("en-US",
   { weekday: "short", month: "short", day: "numeric" });
 
-export default function JanuaryPlan({ state, today, update, classic, review, saved, error, retry }) {
+export default function JanuaryPlan({ state, today, update, classic, review, saved, error, retry, sync }) {
   const [tab, setTab] = useState("Today");
   const [section, setSection] = useState("");
   const [filter, setFilter] = useState("");
@@ -128,6 +129,7 @@ export default function JanuaryPlan({ state, today, update, classic, review, sav
       <div className="jp-row"><span>{left ? left + " left" : "Complete"}</span><span>{late.length} overdue</span></div>
     </div>
     {error && <div role="alert">Save failed. {error} <button onClick={retry}>Retry</button></div>}
+    <ProgressSync sync={sync} />
     <nav>{["Today","Week","Stars","Optional","Review"].map(name =>
       <button key={name} aria-pressed={tab===name} onClick={()=>{setTab(name);setFilter("");setSection("");setHideDone(false);}}>{name}</button>)}</nav>
     {tab === "Today" && <>

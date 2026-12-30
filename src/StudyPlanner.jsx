@@ -1,4 +1,5 @@
 import JanuaryPlan from "./JanuaryPlan.jsx";
+import { useProgressSync } from "./ProgressSync.jsx";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { ommTopics, priorities } from "./priorities.js";
 
@@ -1054,17 +1055,24 @@ async function loadState() {
   try {
     const raw = await b.get(KEY);
     if (!raw) return { state: null, error: null };
-    return { state: migrate(JSON.parse(raw)), error: null };
+    const saved = JSON.parse(raw);
+    const wrapped = saved.format === "board-plan-sync-v1";
+    return { state: {
+      progress: migrate(wrapped ? saved.progress : saved),
+      sync: wrapped ? saved.sync : null,
+    }, error: null };
   } catch (e) {
     return { state: null, error: "Could not read saved data: " + (e && e.message ? e.message : e) };
   }
 }
 
-async function saveState(s) {
+async function saveState({ progress, sync }) {
   const b = await pickBackend();
   if (!b) return "No storage backend available on this device.";
   try {
-    const payload = JSON.stringify(s);
+    const payload = JSON.stringify(sync
+      ? { format: "board-plan-sync-v1", progress, sync }
+      : progress);
     await b.set(KEY, payload);
     // Verify: a write that reports success but doesn't persist is the failure
     // mode worth catching, so read it straight back.
@@ -2214,7 +2222,7 @@ function TopView({ cur, state, en, today }) {
    11. SETUP
    ============================================================ */
 
-function SetupView({ cur, state, en, update, reload, today, storageInfo }) {
+function SetupView({ cur, state, en, update, reload, today, storageInfo, syncing }) {
   const lastBackup = state.lastBackup || null;
   const S = state.settings;
   const [addTo, setAddTo] = useState("endo");
@@ -2575,7 +2583,7 @@ function SetupView({ cur, state, en, update, reload, today, storageInfo }) {
               const restored = migrate(parsed);
               const curriculum = buildCurriculum(restored);
               const preview = computeEngine(curriculum, restored, today);
-              if ((preview.doneIds.size || en.doneIds.size || state.preCompleted.length) && !confirm("Replace this app’s progress with the backup from " + days + " logged days?")) return;
+              if ((preview.doneIds.size || en.doneIds.size || state.preCompleted.length) && !confirm("Replace progress " + (syncing ? "on your synced devices" : "on this device") + " with the backup from " + days + " logged days?")) return;
               reload(restored);
               setNote("Restored " + days + " logged days.");
             } catch (e) {
@@ -2591,7 +2599,7 @@ function SetupView({ cur, state, en, update, reload, today, storageInfo }) {
 
         <button
           onClick={() => {
-            if (confirm("Erase all logged progress and start from a blank plan?")) {
+            if (confirm("Erase logged progress " + (syncing ? "on your synced devices" : "on this device") + " and start from a blank plan?")) {
               reload(migrate({ version: 9, settings: {}, days: {}, flags: {}, notes: [], preCompleted: [] }));
             }
           }}
@@ -2618,7 +2626,13 @@ function Group({ title, children }) {
    ============================================================ */
 
 export default function StudyPlanner() {
-  const [state, setState] = useState(null);
+  const [model, setModel] = useState(null);
+  const state = model?.progress;
+  const sync = useProgressSync(model, setModel);
+  const setState = (next) => setModel((previous) => ({
+    ...previous,
+    progress: typeof next === "function" ? next(previous.progress) : next,
+  }));
   const [tab, setTab] = useState("today");
   const [loading, setLoading] = useState(true);
   const [saveNote, setSaveNote] = useState("");
@@ -2639,6 +2653,7 @@ export default function StudyPlanner() {
 
   const latest = useRef(null);
   const dirty = useRef(false);
+  const writing = useRef(false);
 
   useEffect(() => {
     let live = true;
@@ -2648,32 +2663,40 @@ export default function StudyPlanner() {
       if (!live) return;
       storageReport().then((r) => live && setStorageInfo(r));
       if (error) { setSaveNote(error); setLoading(false); return; }
-      setState(s || freshState());
+      setModel(s || { progress: freshState(), sync: null });
       setLoading(false);
     })();
     return () => { live = false; };
   }, []);
 
   const flush = async () => {
-    if (!latest.current || !dirty.current) return;
-    const snapshot = latest.current;
-    const err = await saveState(snapshot);
-    if (snapshot !== latest.current) return;
-    dirty.current = !!err;
-    setSaveNote(err || "");
-    if (!err) setSavedAt(new Date());
+    if (!latest.current || !dirty.current || writing.current) return;
+    writing.current = true;
+    try {
+      let snapshot;
+      let err;
+      do {
+        snapshot = latest.current;
+        err = await saveState(snapshot);
+      } while (snapshot !== latest.current);
+      dirty.current = !!err;
+      setSaveNote(err || "");
+      if (!err) setSavedAt(new Date());
+    } finally {
+      writing.current = false;
+    }
   };
 
   useEffect(() => {
-    if (!state) return;
+    if (!model) return;
     const firstLoad = !latest.current;
-    latest.current = state;
+    latest.current = model;
     if (firstLoad) return;
     dirty.current = true;
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(flush, 400);
     return () => timer.current && clearTimeout(timer.current);
-  }, [state]);
+  }, [model]);
 
   // Closing or backgrounding the app must not drop a pending write.
   useEffect(() => {
@@ -2718,7 +2741,7 @@ export default function StudyPlanner() {
   if (!classic) return <JanuaryPlan state={state} today={today} update={update}
     classic={() => {setTab("setup"); setClassic(true); window.scrollTo(0,0);}}
     review={<ReviewView cur={cur} state={state} en={en} today={today} update={update} />}
-    error={saveNote} saved={savedAt} retry={flush}/>;
+    error={saveNote} saved={savedAt} retry={flush} sync={sync}/>;
 
   const behind = !en.paced && en.delta < -0.01;
   // Only nag on the web, where storage is the browser's to reclaim.
@@ -2816,7 +2839,7 @@ export default function StudyPlanner() {
         {tab === "review" ? <ReviewView cur={cur} state={state} en={en} today={today} update={update} /> : null}
         {tab === "progress" ? <ProgressView cur={cur} state={state} en={en} today={today} /> : null}
         {tab === "setup" ? (
-          <SetupView cur={cur} state={state} en={en} update={update} reload={(s) => setState(s)} today={today} storageInfo={storageInfo} />
+          <SetupView cur={cur} state={state} en={en} update={update} reload={(s) => setState(s)} today={today} storageInfo={storageInfo} syncing={sync.connected} />
         ) : null}
 
         {tab === "setup" ? (

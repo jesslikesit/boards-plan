@@ -7,7 +7,8 @@ export function useProgressSync(model, setModel) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const enabled = window.isSecureContext && !window.Capacitor?.isNativePlatform?.();
-  const connected = enabled && !!model?.sync;
+  const [needsCode, setNeedsCode] = useState(false);
+  const connected = enabled && !!model?.sync && !needsCode;
   const pending = connected && !sameProgress(model.progress, model.sync.base);
 
   useEffect(() => { latest.current = model; }, [model]);
@@ -15,7 +16,7 @@ export function useProgressSync(model, setModel) {
   const syncNow = useCallback(async (newCode) => {
     const snapshot = latest.current;
     const code = newCode ?? snapshot?.sync?.code;
-    if (!enabled || !snapshot || !code || inFlight.current) return false;
+    if (!enabled || !snapshot || !code || inFlight.current || (needsCode && !newCode)) return false;
 
     inFlight.current = true;
     setBusy(true);
@@ -31,9 +32,12 @@ export function useProgressSync(model, setModel) {
         }
         return { progress, sync: { code, base: cloud, revision } };
       });
+      setNeedsCode(false);
       setMessage("Synced");
       return true;
     } catch (error) {
+      // Pause polling a rejected saved code and keep the last synced baseline.
+      if (error.status === 401) setNeedsCode(true);
       const detail = error instanceof TypeError || error.name === "TimeoutError"
         ? "Can’t reach sync right now."
         : error.message;
@@ -43,7 +47,7 @@ export function useProgressSync(model, setModel) {
       inFlight.current = false;
       setBusy(false);
     }
-  }, [enabled, setModel]);
+  }, [enabled, setModel, needsCode]);
 
   useEffect(() => {
     if (pending) syncNow();
@@ -86,7 +90,7 @@ export function useProgressSync(model, setModel) {
 
 export default function ProgressSync({ sync }) {
   const [code, setCode] = useState("");
-  const valid = /^[A-Za-z0-9_-]{32,128}$/.test(code.trim());
+  const valid = /^[A-Za-z0-9_-]{6,128}$/.test(code.trim());
   if (!sync.enabled) return null;
 
   return (
@@ -102,11 +106,11 @@ export default function ProgressSync({ sync }) {
           event.preventDefault();
           if (valid && await sync.syncNow(code.trim())) setCode("");
         }}>
-          <p>Connect each device with the same private code to sync your progress.</p>
+          <p>Enter the code set in Cloudflare on both devices. Six characters is enough.</p>
           <label htmlFor="progress-sync-code">Sync code</label>
           <input id="progress-sync-code" type="password" value={code} onChange={event => setCode(event.target.value)}
             autoCapitalize="none" autoComplete="off" spellCheck={false} />
-          {code && !valid && <small>Use 32–128 letters, numbers, hyphens or underscores.</small>}
+          {code && !valid && <small>Use 6–128 letters, numbers, hyphens or underscores.</small>}
           <button type="submit" disabled={!valid || sync.busy}>Connect</button>
         </form>
       )}

@@ -74,7 +74,11 @@ async function request(code, method, data) {
   });
   const result = await response.json().catch(() => null);
   if (response.status === 409) return null;
-  if (!response.ok || !result) throw new Error(result?.error || "Sync is unavailable on this site.");
+  if (!response.ok || !result) {
+    const error = new Error(result?.error || "Sync is unavailable on this site.");
+    error.status = response.status;
+    throw error;
+  }
   return result;
 }
 

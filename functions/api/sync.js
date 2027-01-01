@@ -1,5 +1,5 @@
 const MAX_BYTES = 256 * 1024;
-const CODE_PATTERN = /^[A-Za-z0-9_-]{32,128}$/;
+const CODE_PATTERN = /^[A-Za-z0-9_-]{6,128}$/;
 
 function reply(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -44,6 +44,56 @@ async function readProgress(database) {
   }
 }
 
+// Count failed guesses per network across Pages instances. A correct request
+// only reads the counter, so normal polling never uses up attempts.
+async function checkCode(request, database, secret, code) {
+  const encoder = new TextEncoder();
+  const [expected, received, address] = await Promise.all(
+    [secret, code, request.headers.get("CF-Connecting-IP") || "local"].map(
+      value => crypto.subtle.digest("SHA-256", encoder.encode(value)),
+    ),
+  );
+  const valid = crypto.subtle.timingSafeEqual(expected, received);
+  const key = Array.from(new Uint8Array(address));
+  const now = Math.floor(Date.now() / 1000);
+  const limit = 5;
+  const windowSeconds = 300;
+
+  const query = valid
+    ? database.prepare("SELECT failures FROM sync_attempts WHERE address = ? AND expires > ?")
+      .bind(key, now)
+    : database.prepare(`
+        INSERT INTO sync_attempts (address, failures, expires) VALUES (?, 1, ?)
+        ON CONFLICT(address) DO UPDATE SET failures = failures + 1
+        RETURNING failures
+      `).bind(key, now + windowSeconds);
+
+  const attempt = async () => {
+    if (valid) return query.first();
+    const [, result] = await database.batch([
+      database.prepare("DELETE FROM sync_attempts WHERE expires <= ?").bind(now),
+      query,
+    ]);
+    return result.results[0];
+  };
+  let row;
+  try {
+    row = await attempt();
+  } catch (error) {
+    if (!String(error).includes("no such table: sync_attempts")) throw error;
+    await database.prepare(`
+      CREATE TABLE IF NOT EXISTS sync_attempts (
+        address BLOB PRIMARY KEY, failures INTEGER NOT NULL, expires INTEGER NOT NULL
+      )
+    `).run();
+    row = await attempt();
+  }
+  if (row?.failures >= limit) {
+    return reply({ error: "Too many incorrect codes. Try again in five minutes." }, 429);
+  }
+  if (!valid) return reply({ error: "That sync code is incorrect." }, 401);
+}
+
 export async function onRequest({ request, env }) {
   if (request.method !== "GET" && request.method !== "PUT") {
     return reply({ error: "Method not allowed." }, 405);
@@ -53,19 +103,14 @@ export async function onRequest({ request, env }) {
     return reply({ error: "Connect the PROGRESS_DB database in Cloudflare Pages and redeploy." }, 503);
   }
   if (!CODE_PATTERN.test(secret ?? "")) {
-    return reply({ error: "Set BOARDS_SYNC_CODE in Cloudflare Pages to 32–128 letters, numbers, hyphens or underscores and redeploy." }, 503);
+    return reply({ error: "Set BOARDS_SYNC_CODE in Cloudflare Pages to 6–128 letters, numbers, hyphens or underscores and redeploy." }, 503);
   }
-  const code = request.headers.get("Authorization")?.match(/^Bearer ([A-Za-z0-9_-]{32,128})$/)?.[1];
-  if (!code) return reply({ error: "Enter your sync code." }, 401);
-  const encoder = new TextEncoder();
-  const [expected, received] = await Promise.all([secret, code].map(
-    value => crypto.subtle.digest("SHA-256", encoder.encode(value)),
-  ));
-  if (!crypto.subtle.timingSafeEqual(expected, received)) {
-    return reply({ error: "That sync code is incorrect." }, 401);
-  }
+  const code = request.headers.get("Authorization")?.match(/^Bearer (.+)$/)?.[1];
+  if (!CODE_PATTERN.test(code ?? "")) return reply({ error: "Enter your sync code." }, 401);
 
   try {
+    const denied = await checkCode(request, env.PROGRESS_DB, secret, code);
+    if (denied) return denied;
     if (request.method === "GET") {
       const row = await readProgress(env.PROGRESS_DB);
       return reply(row ? { revision: row.revision, progress: JSON.parse(row.progress) }

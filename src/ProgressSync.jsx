@@ -116,7 +116,7 @@ export default function ProgressSync({ sync }) {
           <p>This device will remember your sync code.</p>
           <label htmlFor="progress-sync-code">Sync code</label>
           <input id="progress-sync-code" type="password" value={code} onChange={event => setCode(event.target.value.trim())}
-            autoCapitalize="none" autoComplete="off" spellCheck={false} required pattern="[A-Za-z0-9_\-]{6,128}" />
+            autoCapitalize="none" autoComplete="off" spellCheck={false} required minLength={6} maxLength={12} pattern="[A-Za-z0-9_\-]{6,12}" />
           <button type="submit" disabled={!code.trim() || sync.busy}>Connect</button>
         </form>
       )}

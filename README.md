@@ -150,7 +150,7 @@ The Android APK can export its existing progress for import into the web app.
    `boards-plan-progress`.
 3. Under **Settings → Variables and Secrets**, add a **Production** secret named
    `BOARDS_SYNC_CODE`. Use a password manager to generate a random code of
-   at least 6 letters or digits. Longer codes still work. Save the code somewhere private. Everyone
+   6–12 letters, digits, hyphens or underscores. Keep it private. Everyone
    who has it can read and change the synced plan.
 4. Go to **Deployments** and retry the latest production deployment to apply the
    new settings. Keep the build command `npm run build` and output directory `dist`.

@@ -1,5 +1,5 @@
 const MAX_BYTES = 256 * 1024;
-const CODE_PATTERN = /^[A-Za-z0-9_-]{6,128}$/;
+const CODE_PATTERN = /^[A-Za-z0-9_-]{6,12}$/;
 
 function reply(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -103,7 +103,7 @@ export async function onRequest({ request, env }) {
     return reply({ error: "Connect the PROGRESS_DB database in Cloudflare Pages and redeploy." }, 503);
   }
   if (!CODE_PATTERN.test(secret ?? "")) {
-    return reply({ error: "Set BOARDS_SYNC_CODE in Cloudflare Pages to 6–128 letters, numbers, hyphens or underscores and redeploy." }, 503);
+    return reply({ error: "Set BOARDS_SYNC_CODE in Cloudflare Pages to 6–12 letters, numbers, hyphens or underscores and redeploy." }, 503);
   }
   const code = request.headers.get("Authorization")?.match(/^Bearer (.+)$/)?.[1];
   if (!CODE_PATTERN.test(code ?? "")) return reply({ error: "Enter your sync code." }, 401);

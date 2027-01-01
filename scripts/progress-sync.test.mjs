@@ -1,3 +1,4 @@
+import { onRequest } from "../functions/api/sync.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { exchangeProgress, mergeProgress, sameProgress } from "../src/progressSync.js";
@@ -65,4 +66,15 @@ test("a stale direct upload merges other device changes before retrying", async 
   const result = await exchangeProgress("test", { flags: { phone: true } }, { flags: {} }, 2);
   assert.deepEqual(requests, ["PUT", "GET", "PUT"]);
   assert.equal(result.revision, 4);
+});
+
+test("Cloudflare accepts sync codes from 6 through 12 characters", async () => {
+  for (const [length, status] of [[5, 503], [6, 401], [12, 401], [13, 503]]) {
+    // Without credentials, valid configuration reaches the sign-in check.
+    const response = await onRequest({
+      request: new Request("https://example.org/api/sync"),
+      env: { PROGRESS_DB: {}, BOARDS_SYNC_CODE: "0".repeat(length) },
+    });
+    assert.equal(response.status, status, `code length ${length}`);
+  }
 });

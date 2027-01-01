@@ -49,8 +49,11 @@ export async function onRequest({ request, env }) {
     return reply({ error: "Method not allowed." }, 405);
   }
   const secret = env.BOARDS_SYNC_CODE;
-  if (!env.PROGRESS_DB || !CODE_PATTERN.test(secret ?? "")) {
-    return reply({ error: "Sync is not set up on this site yet." }, 503);
+  if (!env.PROGRESS_DB) {
+    return reply({ error: "Connect the PROGRESS_DB database in Cloudflare Pages and redeploy." }, 503);
+  }
+  if (!CODE_PATTERN.test(secret ?? "")) {
+    return reply({ error: "Set BOARDS_SYNC_CODE in Cloudflare Pages to 32–128 letters, numbers, hyphens or underscores and redeploy." }, 503);
   }
   const code = request.headers.get("Authorization")?.match(/^Bearer ([A-Za-z0-9_-]{32,128})$/)?.[1];
   if (!code) return reply({ error: "Enter your sync code." }, 401);

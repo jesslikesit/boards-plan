@@ -165,7 +165,7 @@ The Android APK can export its existing progress for import into the web app.
    Check off an item on one device and look for it on the other, or press **Sync now**.
 
 Connected browsers fetch updates when you open or return to the app and about
-every 20 seconds while it's visible. They retry unsent changes when back online.
+every 5 seconds while it's visible. They retry unsent changes when back online.
 The first browser supplies the initial plan. Additional browsers merge in their
 existing progress while keeping the cloud plan's settings. Separate edits are
 combined. If two devices change the same value before syncing, the last

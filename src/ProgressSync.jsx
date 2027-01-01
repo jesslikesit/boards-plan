@@ -8,6 +8,7 @@ export function useProgressSync(model, setModel) {
   const [busy, setBusy] = useState(false);
   const enabled = window.isSecureContext && !window.Capacitor?.isNativePlatform?.();
   const connected = enabled && !!model?.sync;
+  const pending = connected && !sameProgress(model.progress, model.sync.base);
 
   useEffect(() => { latest.current = model; }, [model]);
 
@@ -19,14 +20,16 @@ export function useProgressSync(model, setModel) {
     inFlight.current = true;
     setBusy(true);
     try {
-      const cloud = await exchangeProgress(code, snapshot.progress, snapshot.sync?.base);
+      const { progress: cloud, revision } = await exchangeProgress(
+        code, snapshot.progress, snapshot.sync?.base, snapshot.sync?.revision,
+      );
       setModel(current => {
         const progress = mergeProgress(snapshot.progress, current.progress, cloud);
-        if (current.sync?.code === code
+        if (current === snapshot && current.sync?.code === code && current.sync.revision === revision
           && sameProgress(progress, current.progress) && sameProgress(cloud, current.sync.base)) {
           return current;
         }
-        return { progress, sync: { code, base: cloud } };
+        return { progress, sync: { code, base: cloud, revision } };
       });
       setMessage("Synced");
       return true;
@@ -43,10 +46,8 @@ export function useProgressSync(model, setModel) {
   }, [enabled, setModel]);
 
   useEffect(() => {
-    if (!connected || sameProgress(model.progress, model.sync.base)) return;
-    const timeout = setTimeout(() => { syncNow(); }, 500);
-    return () => clearTimeout(timeout);
-  }, [connected, model, syncNow]);
+    if (pending) syncNow();
+  }, [pending, model, syncNow]);
 
   useEffect(() => {
     if (!connected) return;
@@ -54,13 +55,15 @@ export function useProgressSync(model, setModel) {
       if (document.visibilityState === "visible") syncNow();
     };
     refresh();
-    const timer = setInterval(refresh, 20000);
+    const timer = setInterval(refresh, 5000);
     document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pageshow", refresh);
     window.addEventListener("online", refresh);
     window.addEventListener("focus", refresh);
     return () => {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("pageshow", refresh);
       window.removeEventListener("online", refresh);
       window.removeEventListener("focus", refresh);
     };
@@ -72,7 +75,13 @@ export function useProgressSync(model, setModel) {
     setMessage("");
   }
 
-  return { enabled, connected, message, busy, syncNow, disconnect };
+  let status = "Off";
+  if (busy) status = "Syncing…";
+  else if (message && message !== "Synced") status = "Needs attention";
+  else if (pending) status = "Changes pending";
+  else if (connected) status = message || "Checking…";
+
+  return { enabled, connected, message, status, busy, syncNow, disconnect };
 }
 
 export default function ProgressSync({ sync }) {
@@ -82,7 +91,7 @@ export default function ProgressSync({ sync }) {
 
   return (
     <details className="jp-sync">
-      <summary>Sync progress{sync.connected ? " · On" : ""}</summary>
+      <summary>Sync progress · {sync.status}</summary>
       {sync.connected ? (
         <div className="jp-row">
           <button type="button" disabled={sync.busy} onClick={() => sync.syncNow()}>Sync now</button>
@@ -93,10 +102,11 @@ export default function ProgressSync({ sync }) {
           event.preventDefault();
           if (valid && await sync.syncNow(code.trim())) setCode("");
         }}>
-          <p>Enter the same private sync code on your phone and desktop.</p>
+          <p>Connect each device with the same private code to sync your progress.</p>
           <label htmlFor="progress-sync-code">Sync code</label>
           <input id="progress-sync-code" type="password" value={code} onChange={event => setCode(event.target.value)}
-            autoCapitalize="none" autoComplete="off" spellCheck={false} maxLength={128} />
+            autoCapitalize="none" autoComplete="off" spellCheck={false} />
+          {code && !valid && <small>Use 32–128 letters, numbers, hyphens or underscores.</small>}
           <button type="submit" disabled={!valid || sync.busy}>Connect</button>
         </form>
       )}

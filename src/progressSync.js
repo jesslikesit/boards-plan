@@ -59,13 +59,16 @@ export function mergeProgress(base, local, remote) {
 const endpoint = "/api/sync";
 
 async function request(code, method, data) {
+  const body = data && JSON.stringify(data);
   const response = await fetch(endpoint, {
     method,
     headers: {
       Authorization: "Bearer " + code,
       ...(data && { "Content-Type": "application/json" }),
     },
-    ...(data && { body: JSON.stringify(data) }),
+    // Let an upload finish when the phone backgrounds or closes this tab.
+    // Browsers limit keepalive bodies to 64 KiB across outstanding requests.
+    ...(body && { body, keepalive: new Blob([body]).size <= 65536 }),
     cache: "no-store",
     signal: AbortSignal.timeout(10000),
   });
@@ -75,7 +78,13 @@ async function request(code, method, data) {
   return result;
 }
 
-export async function exchangeProgress(code, local, base) {
+export async function exchangeProgress(code, local, base, revision) {
+  // The server only accepts a write if no other device has advanced the revision.
+  // A conflict or an older client without a saved revision needs a fresh read.
+  if (base && revision > 0 && !sameProgress(local, base)) {
+    const saved = await request(code, "PUT", { revision, progress: local });
+    if (saved) return { progress: local, revision: saved.revision };
+  }
   for (let attempt = 0; attempt < 4; attempt++) {
     const remote = await request(code, "GET");
     // Keep the cloud settings when adding a new device, while bringing over any
@@ -83,9 +92,9 @@ export async function exchangeProgress(code, local, base) {
     const merged = !remote.progress ? local : base
       ? mergeProgress(base, local, remote.progress)
       : { ...mergeProgress({}, local, remote.progress), settings: remote.progress.settings };
-    if (sameProgress(remote.progress, merged)) return remote.progress;
+    if (sameProgress(remote.progress, merged)) return remote;
     const saved = await request(code, "PUT", { revision: remote.revision, progress: merged });
-    if (saved) return merged;
+    if (saved) return { progress: merged, revision: saved.revision };
   }
   throw new Error("Progress is changing on another device. Sync will retry.");
 }

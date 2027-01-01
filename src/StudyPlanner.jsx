@@ -2690,11 +2690,13 @@ export default function StudyPlanner() {
   useEffect(() => {
     if (!model) return;
     const firstLoad = !latest.current;
+    const codeChanged = latest.current?.sync?.code !== model.sync?.code;
     latest.current = model;
     if (firstLoad) return;
     dirty.current = true;
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(flush, 400);
+    if (codeChanged) flush();
+    else timer.current = setTimeout(flush, 400);
     return () => timer.current && clearTimeout(timer.current);
   }, [model]);
 
